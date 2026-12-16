@@ -1,0 +1,22 @@
+# 1. Start a feature branch and make quick wip commits
+git checkout -b feat/my-feature
+git add .
+git commit -m "wip: start feature"
+# (make another small edit on the same target line)
+git add .
+git commit -m "wip: tweak feature"
+
+# 2. Squash the last 2 commits before pushing
+git rebase -i HEAD~2
+# In the editor: keep "pick" on line 1, change line 2 to "squash"
+# Then replace the commit message with: feat: add <your feature>
+
+# 3. Push your branch
+git push -u origin feat/my-feature
+
+# 4. After PR #1 is merged, pull main into PR #2 to trigger the conflict
+git pull origin main
+# Edit the conflicted file to combine both changes and remove <<< === >>> markers
+git add .
+git commit -m "fix: resolve merge conflict with main"
+git push
